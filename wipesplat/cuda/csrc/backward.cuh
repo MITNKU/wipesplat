@@ -1,0 +1,49 @@
+#include <cstdint>
+#include <cuda.h>
+#include <cuda_runtime.h>
+
+__global__ void rasterize_backward_sum_kernel(
+    const dim3 tile_bounds,
+    const dim3 img_size,
+    const int32_t *__restrict__ gaussian_ids_sorted,
+    const int2 *__restrict__ tile_bins,
+    const float2 *__restrict__ xys,
+    const float3 *__restrict__ conics,
+    const float2 *__restrict__ freqs,
+    const float3 *__restrict__ rgbs,
+    const float *__restrict__ opacities,
+    const float3 &__restrict__ background,
+    const float *__restrict__ final_Ts,
+    const int *__restrict__ final_index,
+    const float3 *__restrict__ v_output,
+    const float *__restrict__ v_output_alpha,
+    float2 *__restrict__ v_xy,
+    float3 *__restrict__ v_conic,
+    float2 *__restrict__ v_freq,
+    float3 *__restrict__ v_rgb,
+    float *__restrict__ v_opacity
+);
+
+__global__ void nd_rasterize_backward_sum_kernel(
+    const dim3 tile_bounds,
+    const dim3 img_size,
+    const unsigned channels,
+    const int32_t *__restrict__ gaussians_ids_sorted,
+    const int2 *__restrict__ tile_bins,
+    const float2 *__restrict__ xys,
+    const float2 *__restrict__ freqs,
+    const float3 *__restrict__ conics,
+    const float *__restrict__ rgbs,
+    const float *__restrict__ opacities,
+    const float *__restrict__ background,
+    const float *__restrict__ final_Ts,
+    const int *__restrict__ final_index,
+    const float *__restrict__ v_output,
+    const float *__restrict__ v_output_alpha,
+    float2 *__restrict__ v_xy,
+    float3 *__restrict__ v_conic,
+    float2 *__restrict__ v_freq,
+    float *__restrict__ v_rgb,
+    float *__restrict__ v_opacity,
+    float *__restrict__ workspace
+);
